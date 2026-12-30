@@ -1,0 +1,47 @@
+<%- include('partials/header', { classeBody: 'page-chat' }) %>
+<%# Les données initiales passent par un attribut data-* (la CSP interdit les scripts inline). %>
+<div class="chat-layout" id="app" data-moi="<%= JSON.stringify({ id: utilisateur.id, prenom: utilisateur.prenom, nom: utilisateur.nom, photo: utilisateur.photo }) %>">
+
+  <aside class="chat-sidebar">
+    <button class="conv-item conv-general active" id="btn-general" type="button">
+      <span class="avatar avatar-general"><i class="bi bi-people-fill"></i></span>
+      <span class="flex-grow-1 text-start">
+        <span class="d-block fw-semibold">Discussion générale</span>
+        <span class="d-block small text-muted">Tous les membres</span>
+      </span>
+      <span class="badge rounded-pill text-bg-danger d-none" id="badge-general"></span>
+    </button>
+    <div class="px-3 pt-3 pb-1 small text-uppercase text-muted fw-semibold">Messages privés</div>
+    <div class="px-3 pb-2"><input class="form-control form-control-sm" id="recherche" type="search" placeholder="Rechercher un membre…"></div>
+    <div class="liste-utilisateurs" id="liste-utilisateurs"></div>
+  </aside>
+
+  <section class="chat-main">
+    <header class="chat-entete">
+      <span class="avatar" id="entete-avatar"></span>
+      <div class="flex-grow-1">
+        <div class="fw-semibold" id="entete-titre"></div>
+        <div class="small text-muted" id="entete-sous-titre"></div>
+      </div>
+      <span class="badge text-bg-secondary" id="etat-connexion"><i class="bi bi-wifi-off me-1"></i>Hors connexion</span>
+    </header>
+    <div class="chat-messages" id="messages">
+      <div class="text-center py-2 d-none" id="chargement-anciens"><span class="spinner-border spinner-border-sm text-secondary"></span></div>
+      <div id="liste-messages"></div>
+    </div>
+    <div class="indicateur-saisie small text-muted px-3" id="saisie"></div>
+    <footer class="chat-saisie">
+      <div class="dropup">
+        <button class="btn btn-light" type="button" id="btn-emoji" data-bs-toggle="dropdown" title="Emojis"><i class="bi bi-emoji-smile"></i></button>
+        <div class="dropdown-menu p-2 panneau-emoji" id="panneau-emoji"></div>
+      </div>
+      <button class="btn btn-light" type="button" id="btn-fichier" title="Joindre un fichier (10 Mo max)"><i class="bi bi-paperclip"></i></button>
+      <input type="file" id="champ-fichier" class="d-none">
+      <textarea class="form-control" id="champ-message" rows="1" placeholder="Écrivez votre message… (Entrée pour envoyer, Maj+Entrée pour un retour à la ligne)"></textarea>
+      <button class="btn btn-primary" type="button" id="btn-envoyer"><i class="bi bi-send-fill"></i></button>
+    </footer>
+  </section>
+</div>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3" id="toasts"></div>
+<%- include('partials/footer', { scripts: ['/socket.io/socket.io.js', '/js/chat.js'] }) %>

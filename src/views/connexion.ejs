@@ -1,0 +1,29 @@
+<%- include('partials/header', { classeBody: 'fond-connexion' }) %>
+<main class="d-flex align-items-center justify-content-center min-vh-100 p-3">
+  <div class="card shadow-sm carte-connexion">
+    <div class="card-body p-4">
+      <div class="text-center mb-4">
+        <i class="bi bi-chat-dots-fill text-primary display-4"></i>
+        <h1 class="h4 mt-2">Messagerie instantanée</h1>
+        <p class="text-muted small mb-0">Connectez-vous pour accéder à la plateforme</p>
+      </div>
+      <% if (erreur) { %><div class="alert alert-danger py-2" role="alert"><%= erreur %></div><% } %>
+      <form method="post" action="/connexion" autocomplete="off">
+        <div class="mb-3">
+          <label class="form-label" for="identifiant">Identifiant</label>
+          <input class="form-control" id="identifiant" name="identifiant" value="<%= identifiant %>" required autofocus>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="mot_de_passe">Mot de passe</label>
+          <input class="form-control" type="password" id="mot_de_passe" name="mot_de_passe" required>
+        </div>
+        <button class="btn btn-primary w-100" type="submit">Se connecter</button>
+      </form>
+      <% if (inscriptionOuverte) { %>
+        <hr>
+        <p class="text-center small mb-0">Pas encore de compte ? <a href="/inscription">Créer un compte</a></p>
+      <% } %>
+    </div>
+  </div>
+</main>
+<%- include('partials/footer') %>

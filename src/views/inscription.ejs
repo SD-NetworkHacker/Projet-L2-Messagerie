@@ -1,0 +1,50 @@
+<%- include('partials/header', { classeBody: 'fond-connexion' }) %>
+<% const champ = function (nom) { return erreurs[nom] ? ' is-invalid' : ''; }; %>
+<main class="d-flex align-items-center justify-content-center min-vh-100 p-3">
+  <div class="card shadow-sm" style="width:100%; max-width:520px; border:0;">
+    <div class="card-body p-4">
+      <div class="text-center mb-3">
+        <i class="bi bi-person-plus-fill text-primary display-5"></i>
+        <h1 class="h4 mt-2">Créer un compte</h1>
+      </div>
+      <form method="post" action="/inscription" autocomplete="off">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label" for="prenom">Prénom</label>
+            <input class="form-control<%= champ('prenom') %>" id="prenom" name="prenom" value="<%= valeurs.prenom || '' %>" required autofocus>
+            <div class="invalid-feedback"><%= erreurs.prenom %></div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="nom">Nom</label>
+            <input class="form-control<%= champ('nom') %>" id="nom" name="nom" value="<%= valeurs.nom || '' %>" required>
+            <div class="invalid-feedback"><%= erreurs.nom %></div>
+          </div>
+          <div class="col-12">
+            <label class="form-label" for="email">Email</label>
+            <input class="form-control<%= champ('email') %>" type="email" id="email" name="email" value="<%= valeurs.email || '' %>" required>
+            <div class="invalid-feedback"><%= erreurs.email %></div>
+          </div>
+          <div class="col-12">
+            <label class="form-label" for="identifiant">Identifiant de connexion</label>
+            <input class="form-control<%= champ('identifiant') %>" id="identifiant" name="identifiant" value="<%= valeurs.identifiant || '' %>" required>
+            <div class="invalid-feedback"><%= erreurs.identifiant %></div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="mot_de_passe">Mot de passe</label>
+            <input class="form-control<%= champ('mot_de_passe') %>" type="password" id="mot_de_passe" name="mot_de_passe" required>
+            <div class="invalid-feedback"><%= erreurs.mot_de_passe %></div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="confirmation">Confirmation</label>
+            <input class="form-control<%= champ('confirmation') %>" type="password" id="confirmation" name="confirmation" required>
+            <div class="invalid-feedback"><%= erreurs.confirmation %></div>
+          </div>
+          <div class="col-12 form-text mt-1">8 caractères minimum, avec au moins une lettre et un chiffre.</div>
+        </div>
+        <button class="btn btn-primary w-100 mt-3" type="submit">S'inscrire</button>
+      </form>
+      <p class="text-center small mt-3 mb-0">Déjà un compte ? <a href="/connexion">Se connecter</a></p>
+    </div>
+  </div>
+</main>
+<%- include('partials/footer') %>
