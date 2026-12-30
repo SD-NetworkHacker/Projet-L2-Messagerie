@@ -1,3 +1,4 @@
+<%# Page d'inscription publique : les erreurs sont affichées dans chaque champ concerné. %>
 <%- include('partials/header', { classeBody: 'fond-connexion' }) %>
 <% const champ = function (nom) { return erreurs[nom] ? ' is-invalid' : ''; }; %>
 <main class="d-flex align-items-center justify-content-center min-vh-100 p-3">

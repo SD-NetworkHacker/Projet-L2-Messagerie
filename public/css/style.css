@@ -1,4 +1,4 @@
-/* Styles complémentaires à Bootstrap */
+/* Styles complémentaires à Bootstrap : page de connexion et éléments communs. */
 body { background: #f4f6fb; }
 .fond-connexion { background: linear-gradient(135deg, #e7eefc, #f7f9ff); }
 .carte-connexion { width: 100%; max-width: 400px; border: 0; }

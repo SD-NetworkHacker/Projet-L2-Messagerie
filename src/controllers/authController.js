@@ -31,6 +31,9 @@ exports.connecter = async (req, res, next) => {
     req.session.regenerate((err) => {
       if (err) return next(err);
       req.session.userId = user.id;
+      req.session.cookie.maxAge = req.body.se_souvenir === '1'
+        ? 30 * 24 * 60 * 60 * 1000
+        : 8 * 60 * 60 * 1000;
       req.session.save((err2) => {
         if (err2) return next(err2);
         if (user.doit_changer_mdp) return res.redirect('/mot-de-passe');

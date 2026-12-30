@@ -1,3 +1,4 @@
+<%# Page principale de messagerie : discussion générale et messagerie privée en temps réel. %>
 <%- include('partials/header', { classeBody: 'page-chat' }) %>
 <%# Les données initiales passent par un attribut data-* (la CSP interdit les scripts inline). %>
 <div class="chat-layout" id="app" data-moi="<%= JSON.stringify({ id: utilisateur.id, prenom: utilisateur.prenom, nom: utilisateur.nom, photo: utilisateur.photo }) %>">
