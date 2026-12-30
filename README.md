@@ -4,6 +4,27 @@ Projet L2 UNCHK G10 - Cours Framework Coté Server. Application de messagerie en
 
 **Technologies :** Node.js · Express.js · EJS · Socket.IO · MySQL · express-session · bcryptjs · Bootstrap 5
 
+## Utiliser le dépôt GitHub
+
+```bash
+# Cloner le dépôt
+git clone https://github.com/SD-NetworkHacker/Projet-L2-Messagerie.git
+cd Projet-L2-Messagerie
+
+# Installer les dépendances
+npm install
+
+# Récupérer les dernières modifications
+git pull origin main
+
+# Envoyer ses modifications vers GitHub
+git add .
+git commit -m "Description des modifications"
+git push origin main
+```
+
+Si vous avez déjà cloné le dépôt, placez-vous dans son dossier puis utilisez `git pull origin main` pour récupérer les dernières modifications.
+
 ## Fonctionnalités
 
 - **Inscription libre** (page /inscription) avec connexion automatique et notification dans la discussion générale ; désactivable avec `INSCRIPTION_OUVERTE=false` dans `.env`
