@@ -17,7 +17,7 @@ CREATE TABLE IF NOT EXISTS utilisateurs (
   prenom             VARCHAR(80)  NOT NULL,
   email              VARCHAR(150) NOT NULL,
   identifiant        VARCHAR(40)  NOT NULL,
-  mot_de_passe       VARCHAR(255) NOT NULL,            -- hash bcrypt, jamais en clair
+  mot_de_passe       VARCHAR(255) NOT NULL,            -- hash bcrypt de 60 caractères, jamais en clair
   photo              VARCHAR(255) NULL,                -- nom du fichier dans uploads/photos
   role               ENUM('admin','utilisateur') NOT NULL DEFAULT 'utilisateur',
   statut             ENUM('actif','desactive')   NOT NULL DEFAULT 'actif',
@@ -28,9 +28,11 @@ CREATE TABLE IF NOT EXISTS utilisateurs (
   UNIQUE KEY uq_utilisateurs_identifiant (identifiant),
   UNIQUE KEY uq_utilisateurs_email (email),
   CONSTRAINT chk_utilisateurs_mot_de_passe
-    CHECK (CHAR_LENGTH(mot_de_passe) >= 60),
+    CHECK (CHAR_LENGTH(mot_de_passe) = 60),
   CONSTRAINT chk_utilisateurs_nom_prenom
-    CHECK (CHAR_LENGTH(TRIM(nom)) > 0 AND CHAR_LENGTH(TRIM(prenom)) > 0)
+    CHECK (CHAR_LENGTH(TRIM(nom)) > 0 AND CHAR_LENGTH(TRIM(prenom)) > 0),
+  CONSTRAINT chk_utilisateurs_changement_mdp
+    CHECK (doit_changer_mdp IN (0, 1))
 ) ENGINE=InnoDB;
 
 -- ---------------------------------------------------------------------
@@ -58,8 +60,20 @@ CREATE TABLE IF NOT EXISTS messages_generaux (
       (type = 'systeme' AND utilisateur_id IS NULL)
       OR (type = 'utilisateur' AND utilisateur_id IS NOT NULL)
     ),
-  CONSTRAINT chk_generaux_contenu
-    CHECK (CHAR_LENGTH(TRIM(contenu)) > 0)
+  CONSTRAINT chk_generaux_contenu_ou_fichier
+    CHECK (
+      CHAR_LENGTH(TRIM(contenu)) > 0
+      OR fichier_stocke IS NOT NULL
+    ),
+  CONSTRAINT chk_generaux_fichier_complet
+    CHECK (
+      (fichier_nom IS NULL AND fichier_stocke IS NULL AND fichier_mime IS NULL)
+      OR (fichier_nom IS NOT NULL AND fichier_stocke IS NOT NULL AND fichier_mime IS NOT NULL)
+    ),
+  CONSTRAINT chk_generaux_systeme_sans_fichier
+    CHECK (type <> 'systeme' OR fichier_stocke IS NULL),
+  CONSTRAINT chk_generaux_flags
+    CHECK (modifie IN (0, 1) AND supprime IN (0, 1))
 ) ENGINE=InnoDB;
 
 -- ---------------------------------------------------------------------
@@ -87,8 +101,23 @@ CREATE TABLE IF NOT EXISTS messages_prives (
   CONSTRAINT fk_prives_destinataire FOREIGN KEY (destinataire_id) REFERENCES utilisateurs (id) ON DELETE RESTRICT,
   CONSTRAINT chk_prives_destinataires
     CHECK (expediteur_id <> destinataire_id),
-  CONSTRAINT chk_prives_contenu
-    CHECK (CHAR_LENGTH(TRIM(contenu)) > 0)
+  CONSTRAINT chk_prives_contenu_ou_fichier
+    CHECK (
+      CHAR_LENGTH(TRIM(contenu)) > 0
+      OR fichier_stocke IS NOT NULL
+    ),
+  CONSTRAINT chk_prives_fichier_complet
+    CHECK (
+      (fichier_nom IS NULL AND fichier_stocke IS NULL AND fichier_mime IS NULL)
+      OR (fichier_nom IS NOT NULL AND fichier_stocke IS NOT NULL AND fichier_mime IS NOT NULL)
+    ),
+  CONSTRAINT chk_prives_lecture
+    CHECK (
+      (lu = 0 AND lu_le IS NULL)
+      OR (lu = 1 AND lu_le IS NOT NULL)
+    ),
+  CONSTRAINT chk_prives_flags
+    CHECK (lu IN (0, 1) AND modifie IN (0, 1) AND supprime IN (0, 1))
 ) ENGINE=InnoDB;
 
 -- ---------------------------------------------------------------------
@@ -98,5 +127,7 @@ CREATE TABLE IF NOT EXISTS sessions (
   session_id VARCHAR(128) COLLATE utf8mb4_bin NOT NULL,
   expires    INT UNSIGNED NOT NULL,
   data       MEDIUMTEXT COLLATE utf8mb4_bin,
-  PRIMARY KEY (session_id)
+  PRIMARY KEY (session_id),
+  CONSTRAINT chk_sessions_expiration
+    CHECK (expires > 0)
 ) ENGINE=InnoDB;
